@@ -51,7 +51,7 @@ significance tests are in [results/comparison.md](results/comparison.md).
   Exact match is a statistical tie (p = 0.70). On this dataset the model can
   label most tickets from the text alone.
 - **Better retrieval is not better triage.** Gemini embeddings retrieve clearly
-  better than TF-IDF: the share of top-5 neighbours with the correct category
+  better than TF-IDF: the share of top 5 neighbours with the correct category
   rises from 0.64 to 0.76, and with the correct queue from 0.47 to 0.58. Yet
   embedding RAG and TF-IDF RAG tie on every field (all p > 0.48).
 - **Priority is the hard field, and the errors are systematic.** In every
