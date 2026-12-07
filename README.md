@@ -10,6 +10,15 @@ For each incoming ticket, the agents:
 3. draft first-response fix steps, and
 4. log the ticket in a mock ITSM system over the **Model Context Protocol (MCP)**.
 
+![Agent flow in the ADK web UI: the coordinator calls the knowledge, triage and resolution agents, then creates the ticket over MCP](docs/demo-agent-flow.png)
+
+![Final triage note with ticket number, labels, reasoning, draft fix steps and similar tickets](docs/demo-triage-note.png)
+
+*A GlobalProtect VPN crash report going through the agents in the ADK web UI.
+The left panel shows the agent graph. The event list shows each step in order,
+and the last event is the note the coordinator writes, including the ticket
+number from the MCP ticket system.*
+
 The core of the project is the **evaluation**. Every design choice was measured
 on 361 held-out tickets, against non-LLM baselines, with paired significance
 tests.
