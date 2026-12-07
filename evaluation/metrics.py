@@ -70,6 +70,34 @@ def knn_vote(examples: list[dict]) -> dict:
     return pred
 
 
+def mcnemar(correct_a: list[bool], correct_b: list[bool]) -> dict:
+    """Exact McNemar test for two methods scored on the same items.
+
+    b = items only A got right, c = items only B got right. Under H0 (equal
+    accuracy) the discordant items split 50/50, so p is a two-sided binomial test.
+    """
+    from scipy.stats import binomtest
+
+    if len(correct_a) != len(correct_b):
+        raise ValueError("inputs must be the same length")
+    b = sum(1 for x, y in zip(correct_a, correct_b) if x and not y)
+    c = sum(1 for x, y in zip(correct_a, correct_b) if y and not x)
+    p = binomtest(b, b + c, 0.5).pvalue if b + c else 1.0
+    return {"only_a": b, "only_b": c, "p_value": round(float(p), 4)}
+
+
+def paired_comparison(y_true: list[dict], pred_a: list[dict | None], pred_b: list[dict | None]) -> dict:
+    """McNemar per field and for exact match (all five fields)."""
+    def hit(p, y, fields):
+        return bool(p) and all(p.get(f) == y[f] for f in fields)
+
+    out = {}
+    for name, fields in [*((f, [f]) for f in FIELDS), ("exact_match", FIELDS)]:
+        out[name] = mcnemar([hit(p, y, fields) for p, y in zip(pred_a, y_true)],
+                            [hit(p, y, fields) for p, y in zip(pred_b, y_true)])
+    return out
+
+
 def compute_metrics(y_true: list[dict], y_pred: list[dict | None]) -> dict:
     """Per-field accuracy / macro-F1 plus exact match over all five fields.
 

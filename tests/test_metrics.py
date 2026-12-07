@@ -93,6 +93,25 @@ def test_per_class_report_covers_full_label_set():
     assert set(LABELS["priority"]) <= set(m["fields"]["priority"]["per_class"])
 
 
+def test_mcnemar_counts_discordant_pairs_only():
+    from evaluation.metrics import mcnemar
+    r = mcnemar([True, True, False, True], [True, False, True, True])
+    assert (r["only_a"], r["only_b"]) == (1, 1) and r["p_value"] == 1.0
+
+
+def test_mcnemar_detects_clear_difference():
+    from evaluation.metrics import mcnemar
+    r = mcnemar([False] * 20, [True] * 20)
+    assert r["only_b"] == 20 and r["p_value"] < 0.001
+
+
+def test_paired_comparison_has_every_field_and_exact_match():
+    from evaluation.metrics import paired_comparison
+    out = paired_comparison([GOOD], [GOOD], [None])
+    assert set(out) == {*FIELDS, "exact_match"}
+    assert out["exact_match"]["only_a"] == 1
+
+
 def test_length_mismatch_raises():
     with pytest.raises(ValueError):
         compute_metrics([GOOD], [])

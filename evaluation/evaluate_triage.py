@@ -29,7 +29,9 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from evaluation.metrics import FIELDS, build_prompt, compute_metrics, knn_vote, parse_triage_output  # noqa: E402
+from evaluation.metrics import (  # noqa: E402
+    FIELDS, build_prompt, compute_metrics, knn_vote, paired_comparison, parse_triage_output,
+)
 from incident_triage.agent import MODEL, THINKING_LEVEL, build_triage_agent  # noqa: E402
 from incident_triage.knowledge_base import TfidfKnowledgeBase  # noqa: E402
 
@@ -62,6 +64,21 @@ def find_api_error(exc: BaseException):
     return None
 
 
+def is_network_error(exc: BaseException) -> bool:
+    """Dropped connections / timeouts (httpx, aiohttp, OS) anywhere in the chain."""
+    seen = set()
+    while exc is not None and id(exc) not in seen:
+        seen.add(id(exc))
+        name = type(exc).__name__
+        if isinstance(exc, (ConnectionError, TimeoutError)) or name in {
+            "RemoteProtocolError", "ConnectError", "ReadError", "ReadTimeout",
+            "ConnectTimeout", "WriteError", "PoolTimeout", "ServerDisconnectedError",
+        }:
+            return True
+        exc = exc.__cause__ or exc.__context__
+    return False
+
+
 def retry_delay_seconds(err, attempt: int) -> float:
     """Use the server's suggested retryDelay if present, else exponential backoff."""
     match = re.search(r"retryDelay['\"]?:\s*['\"]?(\d+(?:\.\d+)?)s", str(err))
@@ -77,7 +94,9 @@ def load_cache(path: Path) -> dict[str, dict]:
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.strip():
             rec = json.loads(line)
-            cache[rec["custom_id"]] = rec
+            if rec.get("error"):
+                continue  # call failed (not a model answer): retry it on the next run
+            cache[rec["custom_id"]] = rec  # later lines win, so a retry replaces a failure
     return cache
 
 
@@ -123,7 +142,8 @@ async def predict_with_retry(runner, prompt: str, max_retries: int) -> dict:
             if code == 429 and delay > MAX_WAIT_S:
                 # Daily quota: the server asks for hours of waiting. Stop and resume later.
                 raise QuotaExhausted(f"server asked to wait {delay / 3600:.1f}h") from exc
-            if code in RETRYABLE and attempt < max_retries:
+            transient = code in RETRYABLE or (api_err is None and is_network_error(exc))
+            if transient and attempt < max_retries:
                 print(f"    {code}; retry {attempt + 1}/{max_retries} in {delay:.0f}s", flush=True)
                 await asyncio.sleep(delay)
                 continue
@@ -203,6 +223,19 @@ def write_markdown(report: dict, path: Path) -> None:
                 f"{c.get('mean_prompt_tokens', '-')} | {c.get('mean_output_tokens', '-')} |"
             )
         lines.append("")
+    paired = report.get("paired_rag_vs_no_rag")
+    if paired:
+        lines += [
+            "## Does retrieval help? Paired McNemar test (llm_rag vs llm_no_rag)",
+            "",
+            "Same tickets, two methods. Only the tickets where exactly one method is right count.",
+            "",
+            "| Field | Only no-RAG right | Only RAG right | p-value |",
+            "|---|---|---|---|",
+        ]
+        for name, r in paired.items():
+            lines.append(f"| {name} | {r['only_a']} | {r['only_b']} | {r['p_value']:.3f} |")
+        lines += ["", "p < 0.05 means the difference is unlikely to be chance.", ""]
     lines += ["## Priority F1 per class", "", "| Method | " + " | ".join(["low", "medium", "high", "critical"]) + " |", "|---|---|---|---|---|"]
     for name, m in methods.items():
         pc = m["fields"]["priority"]["per_class"]
@@ -248,10 +281,15 @@ def main() -> None:
     majority = {f: train[f].mode()[0] for f in FIELDS}
     methods["majority"] = compute_metrics(y_true, [majority] * len(done))
     methods["knn"] = compute_metrics(y_true, [knn_vote(kb.search(b, k=args.top_k)) for b in done["body"]])
+    preds = {}
     for mode in args.modes:
         recs = [caches[mode][c] for c in done["custom_id"]]
-        methods[mode] = compute_metrics(y_true, [r.get("pred") for r in recs])
+        preds[mode] = [r.get("pred") for r in recs]
+        methods[mode] = compute_metrics(y_true, preds[mode])
         methods[mode]["cost"] = summarize_cost(recs)
+    paired = None
+    if all(m in preds for m in LLM_MODES):
+        paired = paired_comparison(y_true, preds["llm_no_rag"], preds["llm_rag"])
 
     report = {
         "model": args.model,
@@ -263,6 +301,7 @@ def main() -> None:
         "kb_size": len(kb),
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "methods": methods,
+        "paired_rag_vs_no_rag": paired,
     }
     RESULTS.mkdir(exist_ok=True)
     stem = f"eval_{slug(args.model)}_think-{args.thinking}_n{len(done)}"
