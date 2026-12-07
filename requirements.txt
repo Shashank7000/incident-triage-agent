@@ -4,3 +4,4 @@ pandas>=2.2,<3  # pandas 3.x DLLs are blocked by Windows Smart App Control
 scikit-learn>=1.3
 datasets>=2.18
 pytest>=8.0
+mcp>=2.3,<3  # mock ticket-system MCP server (MCPServer API)
