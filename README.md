@@ -169,20 +169,6 @@ the corpus once (about 1,800 texts, then cached in `data/embeddings/`); use
 billing-enabled key. Check current pricing in AI Studio; at the token counts
 above, a full run is small.
 
-### Windows notes
-
-Windows **Smart App Control** blocks some unsigned or brand-new binaries:
-
-- **pandas 3.x DLLs** are blocked, which is why `requirements.txt` pins `pandas<3`.
-- **`adk.exe`** (the console launcher pip creates) is blocked. Use
-  `python -m google.adk.cli ...` instead of `adk ...`.
-- **FAISS** is blocked. The embedding retriever automatically falls back to an
-  exact NumPy cosine search, which gives the same scores at this corpus size.
-
-If PowerShell refuses to run `Activate.ps1`, either run
-`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or call
-`.venv\Scripts\python.exe` directly.
-
 ## Project layout
 
 ```
