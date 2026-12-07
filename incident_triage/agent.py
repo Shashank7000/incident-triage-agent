@@ -11,12 +11,14 @@ import os
 from dotenv import find_dotenv, load_dotenv
 from google.adk.agents import LlmAgent
 from google.adk.tools.agent_tool import AgentTool
+from google.genai import types
 
 from .schemas import LABELS, TriageResult
 from .tools import search_similar_incidents
 
 load_dotenv(find_dotenv(usecwd=True))
 MODEL = os.getenv("MODEL", "gemini-3.5-flash")
+THINKING_LEVEL = os.getenv("THINKING_LEVEL", "low")
 
 
 def _bullets(values: tuple[str, ...]) -> str:
@@ -100,17 +102,36 @@ knowledge_agent = LlmAgent(
     tools=[search_similar_incidents],
 )
 
-triage_agent = LlmAgent(
-    name="triage_agent",
-    model=MODEL,
-    description=(
-        "Classifies an IT ticket into type, category, queue, priority and impact. "
-        "Pass the ticket text, optionally followed by similar past tickets."
-    ),
-    instruction=TRIAGE_INSTRUCTION,
-    output_schema=TriageResult,
-    output_key="triage_result",
-)
+def _thinking_config(level: str | None) -> types.GenerateContentConfig | None:
+    """Map 'minimal'/'low'/'medium'/'high' (or 'default') to a generation config."""
+    if not level or level.lower() == "default":
+        return None
+    return types.GenerateContentConfig(
+        thinking_config=types.ThinkingConfig(thinking_level=level.upper())
+    )
+
+
+def build_triage_agent(model: str | None = None, thinking: str | None = None) -> LlmAgent:
+    """Create the triage agent (also used directly by the evaluation script).
+
+    Classification needs little reasoning, so thinking defaults to "low":
+    thinking tokens are billed as output and dominate the cost per call.
+    """
+    return LlmAgent(
+        name="triage_agent",
+        model=model or MODEL,
+        generate_content_config=_thinking_config(thinking or THINKING_LEVEL),
+        description=(
+            "Classifies an IT ticket into type, category, queue, priority and impact. "
+            "Pass the ticket text, optionally followed by similar past tickets."
+        ),
+        instruction=TRIAGE_INSTRUCTION,
+        output_schema=TriageResult,
+        output_key="triage_result",
+    )
+
+
+triage_agent = build_triage_agent()
 
 root_agent = LlmAgent(
     name="incident_coordinator",
