@@ -223,6 +223,11 @@ tests/             71 pytest tests (no API calls; includes a real MCP stdio roun
   levels) using the same cached evaluation harness.
 - **Expose the triage agent over A2A** so other agents can call it as a service.
 
+## License
+
+The code is released under the [MIT License](LICENSE). The ticket dataset is
+not covered by this license; see the dataset note under Limitations.
+
 ## Acknowledgements
 
 Ticket data: `lvogel/itsm-tickets-synthesized` on Hugging Face. Built with
