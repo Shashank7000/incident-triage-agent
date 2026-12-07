@@ -2,15 +2,15 @@
 
 - Thinking level: low
 - Held-out tickets evaluated: **361** (test split, seed 42)
-- Retrieval: TF-IDF, top_k=5 over 1444 training tickets
-- Generated: 2026-12-07T14:09:47+00:00
+- Retrieval: tfidf, top_k=5 over 1444 training tickets; RAG prompt v1
+- Generated: 2026-12-07T14:54:43+00:00
 
 ## Accuracy / macro-F1 per field
 
 | Method | type | category | queue | priority | impact | Exact match (all 5) | Mean macro-F1 |
 |---|---|---|---|---|---|---|---|
 | majority | 0.634 / 0.259 | 0.177 / 0.030 | 0.186 / 0.031 | 0.493 / 0.165 | 0.537 / 0.233 | 0.000 | 0.144 |
-| knn | 0.798 / 0.639 | 0.751 / 0.759 | 0.554 / 0.517 | 0.540 / 0.448 | 0.640 / 0.565 | 0.177 | 0.585 |
+| knn_tfidf | 0.798 / 0.639 | 0.751 / 0.759 | 0.554 / 0.517 | 0.540 / 0.448 | 0.640 / 0.565 | 0.177 | 0.585 |
 | llm_no_rag | 0.911 / 0.863 | 0.831 / 0.808 | 0.695 / 0.656 | 0.693 / 0.565 | 0.870 / 0.766 | 0.344 | 0.732 |
 | llm_rag | 0.917 / 0.858 | 0.856 / 0.844 | 0.709 / 0.678 | 0.662 / 0.503 | 0.892 / 0.852 | 0.355 | 0.747 |
 
@@ -43,6 +43,6 @@ p < 0.05 means the difference is unlikely to be chance.
 | Method | low | medium | high | critical |
 |---|---|---|---|---|
 | majority | 0.000 | 0.660 | 0.000 | 0.000 |
-| knn | 0.295 | 0.621 | 0.511 | 0.364 |
+| knn_tfidf | 0.295 | 0.621 | 0.511 | 0.364 |
 | llm_no_rag | 0.553 | 0.713 | 0.727 | 0.267 |
 | llm_rag | 0.377 | 0.697 | 0.715 | 0.222 |

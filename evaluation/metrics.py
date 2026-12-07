@@ -29,10 +29,22 @@ def format_examples(results: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def build_prompt(ticket_text: str, examples: list[dict] | None = None) -> str:
+RAG_HEADERS = {
+    # v1: plain evidence list (original ablation)
+    "v1": "Similar past tickets:",
+    # v2: the v1 run showed retrieval dragged 'low' tickets up to the neighbours'
+    # priority, so ask the model to use neighbours for routing, not urgency.
+    "v2": (
+        "Similar past tickets (useful for type, category and queue; judge priority "
+        "and impact from the new ticket's own urgency and reach, not from these):"
+    ),
+}
+
+
+def build_prompt(ticket_text: str, examples: list[dict] | None = None, variant: str = "v1") -> str:
     prompt = f"New ticket:\n{ticket_text.strip()}"
     if examples:
-        prompt += "\n\nSimilar past tickets:\n" + format_examples(examples)
+        prompt += f"\n\n{RAG_HEADERS[variant]}\n" + format_examples(examples)
     return prompt
 
 

@@ -1,0 +1,1917 @@
+{
+  "retrieval": {
+    "tfidf": {
+      "agreement_at_k": {
+        "type": 0.7053,
+        "category": 0.6416,
+        "queue": 0.4726,
+        "priority": 0.4925,
+        "impact": 0.5806
+      },
+      "knn": {
+        "n": 361,
+        "invalid": 0,
+        "fields": {
+          "type": {
+            "accuracy": 0.7978,
+            "macro_f1": 0.6389,
+            "per_class": {
+              "Incident": {
+                "precision": 0.810077519379845,
+                "recall": 0.9126637554585153,
+                "f1-score": 0.8583162217659137,
+                "support": 229.0
+              },
+              "Service Request": {
+                "precision": 0.8089887640449438,
+                "recall": 0.75,
+                "f1-score": 0.7783783783783784,
+                "support": 96.0
+              },
+              "Problem": {
+                "precision": 0.5,
+                "recall": 0.19444444444444445,
+                "f1-score": 0.28,
+                "support": 36.0
+              },
+              "accuracy": 0.7977839335180056,
+              "macro avg": {
+                "precision": 0.7063554278082629,
+                "recall": 0.6190360666343199,
+                "f1-score": 0.6388982000480974,
+                "support": 361.0
+              },
+              "weighted avg": {
+                "precision": 0.7788661309869782,
+                "recall": 0.7977839335180056,
+                "f1-score": 0.7793870889438187,
+                "support": 361.0
+              }
+            }
+          },
+          "category": {
+            "accuracy": 0.7507,
+            "macro_f1": 0.7587,
+            "per_class": {
+              "Access Management": {
+                "precision": 0.59375,
+                "recall": 0.6229508196721312,
+                "f1-score": 0.608,
+                "support": 61.0
+              },
+              "Software": {
+                "precision": 0.7241379310344828,
+                "recall": 0.65625,
+                "f1-score": 0.6885245901639344,
+                "support": 64.0
+              },
+              "Hardware": {
+                "precision": 0.9090909090909091,
+                "recall": 0.975609756097561,
+                "f1-score": 0.9411764705882353,
+                "support": 41.0
+              },
+              "Security": {
+                "precision": 0.8095238095238095,
+                "recall": 0.9807692307692307,
+                "f1-score": 0.8869565217391304,
+                "support": 52.0
+              },
+              "Network": {
+                "precision": 0.8620689655172413,
+                "recall": 0.7575757575757576,
+                "f1-score": 0.8064516129032258,
+                "support": 33.0
+              },
+              "Cloud & Infrastructure": {
+                "precision": 0.6666666666666666,
+                "recall": 0.5333333333333333,
+                "f1-score": 0.5925925925925926,
+                "support": 30.0
+              },
+              "Email & Collaboration": {
+                "precision": 0.8928571428571429,
+                "recall": 0.8928571428571429,
+                "f1-score": 0.8928571428571429,
+                "support": 28.0
+              },
+              "Service Request / Provisioning": {
+                "precision": 0.4230769230769231,
+                "recall": 0.4230769230769231,
+                "f1-score": 0.4230769230769231,
+                "support": 26.0
+              },
+              "Telephony": {
+                "precision": 1.0,
+                "recall": 0.9411764705882353,
+                "f1-score": 0.9696969696969697,
+                "support": 17.0
+              },
+              "Database": {
+                "precision": 0.7777777777777778,
+                "recall": 0.7777777777777778,
+                "f1-score": 0.7777777777777778,
+                "support": 9.0
+              },
+              "accuracy": 0.7506925207756233,
+              "macro avg": {
+                "precision": 0.7658950125544952,
+                "recall": 0.7561377211748093,
+                "f1-score": 0.7587110601395931,
+                "support": 361.0
+              },
+              "weighted avg": {
+                "precision": 0.7489745673580088,
+                "recall": 0.7506925207756233,
+                "f1-score": 0.7471996611730665,
+                "support": 361.0
+              }
+            }
+          },
+          "queue": {
+            "accuracy": 0.554,
+            "macro_f1": 0.5169,
+            "per_class": {
+              "Identity & Access Management": {
+                "precision": 0.5,
+                "recall": 0.582089552238806,
+                "f1-score": 0.5379310344827586,
+                "support": 67.0
+              },
+              "L1 Service Desk": {
+                "precision": 0.3939393939393939,
+                "recall": 0.2708333333333333,
+                "f1-score": 0.32098765432098764,
+                "support": 48.0
+              },
+              "L2 Desktop Support": {
+                "precision": 0.509090909090909,
+                "recall": 0.6511627906976745,
+                "f1-score": 0.5714285714285714,
+                "support": 43.0
+              },
+              "L2 Network": {
+                "precision": 0.5609756097560976,
+                "recall": 0.6764705882352942,
+                "f1-score": 0.6133333333333333,
+                "support": 34.0
+              },
+              "L3 Server / Infrastructure": {
+                "precision": 0.7777777777777778,
+                "recall": 0.45161290322580644,
+                "f1-score": 0.5714285714285714,
+                "support": 31.0
+              },
+              "L3 Database / DBA": {
+                "precision": 0.875,
+                "recall": 0.7,
+                "f1-score": 0.7777777777777778,
+                "support": 10.0
+              },
+              "Applications / Software Engineering": {
+                "precision": 0.38095238095238093,
+                "recall": 0.41025641025641024,
+                "f1-score": 0.3950617283950617,
+                "support": 39.0
+              },
+              "Cloud / DevOps": {
+                "precision": 0.6842105263157895,
+                "recall": 0.4482758620689655,
+                "f1-score": 0.5416666666666666,
+                "support": 29.0
+              },
+              "Security / SOC": {
+                "precision": 0.7580645161290323,
+                "recall": 0.94,
+                "f1-score": 0.8392857142857143,
+                "support": 50.0
+              },
+              "Vendor / Third-Party Support": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 10.0
+              },
+              "accuracy": 0.554016620498615,
+              "macro avg": {
+                "precision": 0.544001111396138,
+                "recall": 0.513070144005629,
+                "f1-score": 0.5168901052119443,
+                "support": 361.0
+              },
+              "weighted avg": {
+                "precision": 0.5507943373118305,
+                "recall": 0.554016620498615,
+                "f1-score": 0.5414006608576291,
+                "support": 361.0
+              }
+            }
+          },
+          "priority": {
+            "accuracy": 0.5402,
+            "macro_f1": 0.4478,
+            "per_class": {
+              "low": {
+                "precision": 0.38235294117647056,
+                "recall": 0.24074074074074073,
+                "f1-score": 0.29545454545454547,
+                "support": 54.0
+              },
+              "medium": {
+                "precision": 0.5674418604651162,
+                "recall": 0.6853932584269663,
+                "f1-score": 0.6208651399491094,
+                "support": 178.0
+              },
+              "high": {
+                "precision": 0.5436893203883495,
+                "recall": 0.4827586206896552,
+                "f1-score": 0.5114155251141552,
+                "support": 116.0
+              },
+              "critical": {
+                "precision": 0.4444444444444444,
+                "recall": 0.3076923076923077,
+                "f1-score": 0.36363636363636365,
+                "support": 13.0
+              },
+              "accuracy": 0.5401662049861495,
+              "macro avg": {
+                "precision": 0.4844821416185952,
+                "recall": 0.42914623188741746,
+                "f1-score": 0.44784289353854345,
+                "support": 361.0
+              },
+              "weighted avg": {
+                "precision": 0.5276937643466659,
+                "recall": 0.5401662049861495,
+                "f1-score": 0.5277562714847692,
+                "support": 361.0
+              }
+            }
+          },
+          "impact": {
+            "accuracy": 0.6399,
+            "macro_f1": 0.5649,
+            "per_class": {
+              "User": {
+                "precision": 0.6862745098039216,
+                "recall": 0.7216494845360825,
+                "f1-score": 0.7035175879396985,
+                "support": 194.0
+              },
+              "Department": {
+                "precision": 0.5714285714285714,
+                "recall": 0.5874125874125874,
+                "f1-score": 0.5793103448275863,
+                "support": 143.0
+              },
+              "Organization": {
+                "precision": 0.7,
+                "recall": 0.2916666666666667,
+                "f1-score": 0.4117647058823529,
+                "support": 24.0
+              },
+              "accuracy": 0.6398891966759003,
+              "macro avg": {
+                "precision": 0.6525676937441643,
+                "recall": 0.5335762462051122,
+                "f1-score": 0.5648642128832125,
+                "support": 361.0
+              },
+              "weighted avg": {
+                "precision": 0.6416940183275527,
+                "recall": 0.6398891966759003,
+                "f1-score": 0.6349200673457696,
+                "support": 361.0
+              }
+            }
+          }
+        },
+        "exact_match": 0.1773,
+        "mean_accuracy": 0.6565,
+        "mean_macro_f1": 0.5854
+      }
+    },
+    "embedding": {
+      "agreement_at_k": {
+        "type": 0.7889,
+        "category": 0.7629,
+        "queue": 0.5778,
+        "priority": 0.5175,
+        "impact": 0.6133
+      },
+      "knn": {
+        "n": 361,
+        "invalid": 0,
+        "fields": {
+          "type": {
+            "accuracy": 0.8504,
+            "macro_f1": 0.7238,
+            "per_class": {
+              "Incident": {
+                "precision": 0.8492063492063492,
+                "recall": 0.9344978165938864,
+                "f1-score": 0.8898128898128899,
+                "support": 229.0
+              },
+              "Service Request": {
+                "precision": 0.9111111111111111,
+                "recall": 0.8541666666666666,
+                "f1-score": 0.8817204301075269,
+                "support": 96.0
+              },
+              "Problem": {
+                "precision": 0.5789473684210527,
+                "recall": 0.3055555555555556,
+                "f1-score": 0.4,
+                "support": 36.0
+              },
+              "accuracy": 0.850415512465374,
+              "macro avg": {
+                "precision": 0.7797549429128376,
+                "recall": 0.6980733462720362,
+                "f1-score": 0.7238444399734721,
+                "support": 361.0
+              },
+              "weighted avg": {
+                "precision": 0.8387175232633756,
+                "recall": 0.850415512465374,
+                "f1-score": 0.8388152716273527,
+                "support": 361.0
+              }
+            }
+          },
+          "category": {
+            "accuracy": 0.8199,
+            "macro_f1": 0.8182,
+            "per_class": {
+              "Access Management": {
+                "precision": 0.6875,
+                "recall": 0.7213114754098361,
+                "f1-score": 0.704,
+                "support": 61.0
+              },
+              "Software": {
+                "precision": 0.8688524590163934,
+                "recall": 0.828125,
+                "f1-score": 0.848,
+                "support": 64.0
+              },
+              "Hardware": {
+                "precision": 1.0,
+                "recall": 0.975609756097561,
+                "f1-score": 0.9876543209876543,
+                "support": 41.0
+              },
+              "Security": {
+                "precision": 0.8448275862068966,
+                "recall": 0.9423076923076923,
+                "f1-score": 0.8909090909090909,
+                "support": 52.0
+              },
+              "Network": {
+                "precision": 0.775,
+                "recall": 0.9393939393939394,
+                "f1-score": 0.8493150684931506,
+                "support": 33.0
+              },
+              "Cloud & Infrastructure": {
+                "precision": 0.8333333333333334,
+                "recall": 0.6666666666666666,
+                "f1-score": 0.7407407407407407,
+                "support": 30.0
+              },
+              "Email & Collaboration": {
+                "precision": 0.9230769230769231,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8888888888888888,
+                "support": 28.0
+              },
+              "Service Request / Provisioning": {
+                "precision": 0.4782608695652174,
+                "recall": 0.4230769230769231,
+                "f1-score": 0.4489795918367347,
+                "support": 26.0
+              },
+              "Telephony": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 17.0
+              },
+              "Database": {
+                "precision": 0.875,
+                "recall": 0.7777777777777778,
+                "f1-score": 0.8235294117647058,
+                "support": 9.0
+              },
+              "accuracy": 0.8199445983379502,
+              "macro avg": {
+                "precision": 0.8285851171198765,
+                "recall": 0.8131412087873254,
+                "f1-score": 0.8182017113620967,
+                "support": 361.0
+              },
+              "weighted avg": {
+                "precision": 0.8205153138910174,
+                "recall": 0.8199445983379502,
+                "f1-score": 0.8178970702293327,
+                "support": 361.0
+              }
+            }
+          },
+          "queue": {
+            "accuracy": 0.651,
+            "macro_f1": 0.5932,
+            "per_class": {
+              "Identity & Access Management": {
+                "precision": 0.6588235294117647,
+                "recall": 0.835820895522388,
+                "f1-score": 0.7368421052631579,
+                "support": 67.0
+              },
+              "L1 Service Desk": {
+                "precision": 0.4117647058823529,
+                "recall": 0.14583333333333334,
+                "f1-score": 0.2153846153846154,
+                "support": 48.0
+              },
+              "L2 Desktop Support": {
+                "precision": 0.5283018867924528,
+                "recall": 0.6511627906976745,
+                "f1-score": 0.5833333333333334,
+                "support": 43.0
+              },
+              "L2 Network": {
+                "precision": 0.5777777777777777,
+                "recall": 0.7647058823529411,
+                "f1-score": 0.6582278481012658,
+                "support": 34.0
+              },
+              "L3 Server / Infrastructure": {
+                "precision": 0.75,
+                "recall": 0.4838709677419355,
+                "f1-score": 0.5882352941176471,
+                "support": 31.0
+              },
+              "L3 Database / DBA": {
+                "precision": 1.0,
+                "recall": 0.8,
+                "f1-score": 0.8888888888888888,
+                "support": 10.0
+              },
+              "Applications / Software Engineering": {
+                "precision": 0.574468085106383,
+                "recall": 0.6923076923076923,
+                "f1-score": 0.627906976744186,
+                "support": 39.0
+              },
+              "Cloud / DevOps": {
+                "precision": 0.7692307692307693,
+                "recall": 0.6896551724137931,
+                "f1-score": 0.7272727272727273,
+                "support": 29.0
+              },
+              "Security / SOC": {
+                "precision": 0.8571428571428571,
+                "recall": 0.96,
+                "f1-score": 0.9056603773584906,
+                "support": 50.0
+              },
+              "Vendor / Third-Party Support": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 10.0
+              },
+              "accuracy": 0.6509695290858726,
+              "macro avg": {
+                "precision": 0.6127509611344357,
+                "recall": 0.6023356734369758,
+                "f1-score": 0.5931752166464312,
+                "support": 361.0
+              },
+              "weighted avg": {
+                "precision": 0.6290481950510948,
+                "recall": 0.6509695290858726,
+                "f1-score": 0.6237020659785659,
+                "support": 361.0
+              }
+            }
+          },
+          "priority": {
+            "accuracy": 0.5956,
+            "macro_f1": 0.4631,
+            "per_class": {
+              "low": {
+                "precision": 0.42857142857142855,
+                "recall": 0.2222222222222222,
+                "f1-score": 0.2926829268292683,
+                "support": 54.0
+              },
+              "medium": {
+                "precision": 0.6176470588235294,
+                "recall": 0.7078651685393258,
+                "f1-score": 0.6596858638743456,
+                "support": 178.0
+              },
+              "high": {
+                "precision": 0.6166666666666667,
+                "recall": 0.6379310344827587,
+                "f1-score": 0.6271186440677966,
+                "support": 116.0
+              },
+              "critical": {
+                "precision": 0.3333333333333333,
+                "recall": 0.23076923076923078,
+                "f1-score": 0.2727272727272727,
+                "support": 13.0
+              },
+              "accuracy": 0.5955678670360111,
+              "macro avg": {
+                "precision": 0.4990546218487395,
+                "recall": 0.4496969140033844,
+                "f1-score": 0.46305367687467075,
+                "support": 361.0
+              },
+              "weighted avg": {
+                "precision": 0.5788108041000335,
+                "recall": 0.5955678670360111,
+                "f1-score": 0.580388307689011,
+                "support": 361.0
+              }
+            }
+          },
+          "impact": {
+            "accuracy": 0.723,
+            "macro_f1": 0.6638,
+            "per_class": {
+              "User": {
+                "precision": 0.7715736040609137,
+                "recall": 0.7835051546391752,
+                "f1-score": 0.7774936061381074,
+                "support": 194.0
+              },
+              "Department": {
+                "precision": 0.6556291390728477,
+                "recall": 0.6923076923076923,
+                "f1-score": 0.673469387755102,
+                "support": 143.0
+              },
+              "Organization": {
+                "precision": 0.7692307692307693,
+                "recall": 0.4166666666666667,
+                "f1-score": 0.5405405405405406,
+                "support": 24.0
+              },
+              "accuracy": 0.7229916897506925,
+              "macro avg": {
+                "precision": 0.7321445041215102,
+                "recall": 0.6308265045378448,
+                "f1-score": 0.6638345114779166,
+                "support": 361.0
+              },
+              "weighted avg": {
+                "precision": 0.7254897078580967,
+                "recall": 0.7229916897506925,
+                "f1-score": 0.7205342244120371,
+                "support": 361.0
+              }
+            }
+          }
+        },
+        "exact_match": 0.2327,
+        "mean_accuracy": 0.728,
+        "mean_macro_f1": 0.6524
+      }
+    }
+  },
+  "llm": {
+    "gemini-3.5-flash (think-low)": {
+      "n": 361,
+      "metrics": {
+        "llm_no_rag": {
+          "n": 361,
+          "invalid": 0,
+          "fields": {
+            "type": {
+              "accuracy": 0.9114,
+              "macro_f1": 0.8634,
+              "per_class": {
+                "Incident": {
+                  "precision": 0.9121338912133892,
+                  "recall": 0.9519650655021834,
+                  "f1-score": 0.9316239316239316,
+                  "support": 229.0
+                },
+                "Service Request": {
+                  "precision": 0.9166666666666666,
+                  "recall": 0.9166666666666666,
+                  "f1-score": 0.9166666666666666,
+                  "support": 96.0
+                },
+                "Problem": {
+                  "precision": 0.8846153846153846,
+                  "recall": 0.6388888888888888,
+                  "f1-score": 0.7419354838709677,
+                  "support": 36.0
+                },
+                "accuracy": 0.9113573407202216,
+                "macro avg": {
+                  "precision": 0.9044719808318135,
+                  "recall": 0.8358402070192463,
+                  "f1-score": 0.8634086940538553,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.910595055218892,
+                  "recall": 0.9113573407202216,
+                  "f1-score": 0.9087300769009286,
+                  "support": 361.0
+                }
+              }
+            },
+            "category": {
+              "accuracy": 0.831,
+              "macro_f1": 0.8078,
+              "per_class": {
+                "Access Management": {
+                  "precision": 0.5784313725490197,
+                  "recall": 0.9672131147540983,
+                  "f1-score": 0.7239263803680982,
+                  "support": 61.0
+                },
+                "Software": {
+                  "precision": 0.9074074074074074,
+                  "recall": 0.765625,
+                  "f1-score": 0.8305084745762712,
+                  "support": 64.0
+                },
+                "Hardware": {
+                  "precision": 1.0,
+                  "recall": 0.975609756097561,
+                  "f1-score": 0.9876543209876543,
+                  "support": 41.0
+                },
+                "Security": {
+                  "precision": 0.9591836734693877,
+                  "recall": 0.9038461538461539,
+                  "f1-score": 0.9306930693069307,
+                  "support": 52.0
+                },
+                "Network": {
+                  "precision": 0.96875,
+                  "recall": 0.9393939393939394,
+                  "f1-score": 0.9538461538461539,
+                  "support": 33.0
+                },
+                "Cloud & Infrastructure": {
+                  "precision": 0.7857142857142857,
+                  "recall": 0.7333333333333333,
+                  "f1-score": 0.7586206896551724,
+                  "support": 30.0
+                },
+                "Email & Collaboration": {
+                  "precision": 0.9629629629629629,
+                  "recall": 0.9285714285714286,
+                  "f1-score": 0.9454545454545454,
+                  "support": 28.0
+                },
+                "Service Request / Provisioning": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1-score": 0.0,
+                  "support": 26.0
+                },
+                "Telephony": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 17.0
+                },
+                "Database": {
+                  "precision": 0.9,
+                  "recall": 1.0,
+                  "f1-score": 0.9473684210526315,
+                  "support": 9.0
+                },
+                "accuracy": 0.8310249307479224,
+                "macro avg": {
+                  "precision": 0.8062449702103063,
+                  "recall": 0.8213592725996515,
+                  "f1-score": 0.8078072055247457,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.8084185051367424,
+                  "recall": 0.8310249307479224,
+                  "f1-score": 0.8100734215195811,
+                  "support": 361.0
+                }
+              }
+            },
+            "queue": {
+              "accuracy": 0.6953,
+              "macro_f1": 0.6559,
+              "per_class": {
+                "Identity & Access Management": {
+                  "precision": 0.63,
+                  "recall": 0.9402985074626866,
+                  "f1-score": 0.7544910179640718,
+                  "support": 67.0
+                },
+                "L1 Service Desk": {
+                  "precision": 0.47619047619047616,
+                  "recall": 0.20833333333333334,
+                  "f1-score": 0.2898550724637681,
+                  "support": 48.0
+                },
+                "L2 Desktop Support": {
+                  "precision": 0.6428571428571429,
+                  "recall": 0.627906976744186,
+                  "f1-score": 0.6352941176470588,
+                  "support": 43.0
+                },
+                "L2 Network": {
+                  "precision": 0.7631578947368421,
+                  "recall": 0.8529411764705882,
+                  "f1-score": 0.8055555555555556,
+                  "support": 34.0
+                },
+                "L3 Server / Infrastructure": {
+                  "precision": 0.875,
+                  "recall": 0.45161290322580644,
+                  "f1-score": 0.5957446808510638,
+                  "support": 31.0
+                },
+                "L3 Database / DBA": {
+                  "precision": 0.9,
+                  "recall": 0.9,
+                  "f1-score": 0.9,
+                  "support": 10.0
+                },
+                "Applications / Software Engineering": {
+                  "precision": 0.5789473684210527,
+                  "recall": 0.8461538461538461,
+                  "f1-score": 0.6875,
+                  "support": 39.0
+                },
+                "Cloud / DevOps": {
+                  "precision": 0.8260869565217391,
+                  "recall": 0.6551724137931034,
+                  "f1-score": 0.7307692307692307,
+                  "support": 29.0
+                },
+                "Security / SOC": {
+                  "precision": 0.9782608695652174,
+                  "recall": 0.9,
+                  "f1-score": 0.9375,
+                  "support": 50.0
+                },
+                "Vendor / Third-Party Support": {
+                  "precision": 0.25,
+                  "recall": 0.2,
+                  "f1-score": 0.2222222222222222,
+                  "support": 10.0
+                },
+                "accuracy": 0.6952908587257618,
+                "macro avg": {
+                  "precision": 0.6920500708292471,
+                  "recall": 0.658241915718355,
+                  "f1-score": 0.655893189747297,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.7000855429553047,
+                  "recall": 0.6952908587257618,
+                  "f1-score": 0.6751816970927397,
+                  "support": 361.0
+                }
+              }
+            },
+            "priority": {
+              "accuracy": 0.6925,
+              "macro_f1": 0.5648,
+              "per_class": {
+                "low": {
+                  "precision": 0.9545454545454546,
+                  "recall": 0.3888888888888889,
+                  "f1-score": 0.5526315789473685,
+                  "support": 54.0
+                },
+                "medium": {
+                  "precision": 0.7439024390243902,
+                  "recall": 0.6853932584269663,
+                  "f1-score": 0.7134502923976608,
+                  "support": 178.0
+                },
+                "high": {
+                  "precision": 0.6069364161849711,
+                  "recall": 0.9051724137931034,
+                  "f1-score": 0.726643598615917,
+                  "support": 116.0
+                },
+                "critical": {
+                  "precision": 1.0,
+                  "recall": 0.15384615384615385,
+                  "f1-score": 0.26666666666666666,
+                  "support": 13.0
+                },
+                "accuracy": 0.6925207756232687,
+                "macro avg": {
+                  "precision": 0.8263460774387039,
+                  "recall": 0.5333251787387782,
+                  "f1-score": 0.5648480341569032,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.7406224735990378,
+                  "recall": 0.6925207756232687,
+                  "f1-score": 0.6775445468588769,
+                  "support": 361.0
+                }
+              }
+            },
+            "impact": {
+              "accuracy": 0.8698,
+              "macro_f1": 0.766,
+              "per_class": {
+                "User": {
+                  "precision": 0.8642533936651584,
+                  "recall": 0.9845360824742269,
+                  "f1-score": 0.9204819277108434,
+                  "support": 194.0
+                },
+                "Department": {
+                  "precision": 0.8702290076335878,
+                  "recall": 0.7972027972027972,
+                  "f1-score": 0.8321167883211679,
+                  "support": 143.0
+                },
+                "Organization": {
+                  "precision": 1.0,
+                  "recall": 0.375,
+                  "f1-score": 0.5454545454545454,
+                  "support": 24.0
+                },
+                "accuracy": 0.8698060941828255,
+                "macro avg": {
+                  "precision": 0.9114941337662487,
+                  "recall": 0.7189129598923413,
+                  "f1-score": 0.7660177538288523,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.8756451702566309,
+                  "recall": 0.8698060941828255,
+                  "f1-score": 0.8605459938967859,
+                  "support": 361.0
+                }
+              }
+            }
+          },
+          "exact_match": 0.3435,
+          "mean_accuracy": 0.8,
+          "mean_macro_f1": 0.7316
+        },
+        "llm_rag[embedding-k5-v1]": {
+          "n": 361,
+          "invalid": 0,
+          "fields": {
+            "type": {
+              "accuracy": 0.9169,
+              "macro_f1": 0.8652,
+              "per_class": {
+                "Incident": {
+                  "precision": 0.9061224489795918,
+                  "recall": 0.9694323144104804,
+                  "f1-score": 0.9367088607594937,
+                  "support": 229.0
+                },
+                "Service Request": {
+                  "precision": 0.9456521739130435,
+                  "recall": 0.90625,
+                  "f1-score": 0.925531914893617,
+                  "support": 96.0
+                },
+                "Problem": {
+                  "precision": 0.9166666666666666,
+                  "recall": 0.6111111111111112,
+                  "f1-score": 0.7333333333333333,
+                  "support": 36.0
+                },
+                "accuracy": 0.9168975069252078,
+                "macro avg": {
+                  "precision": 0.922813763186434,
+                  "recall": 0.8289311418405306,
+                  "f1-score": 0.8651913696621479,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.9176860097284728,
+                  "recall": 0.9168975069252078,
+                  "f1-score": 0.9134553821155436,
+                  "support": 361.0
+                }
+              }
+            },
+            "category": {
+              "accuracy": 0.8532,
+              "macro_f1": 0.8314,
+              "per_class": {
+                "Access Management": {
+                  "precision": 0.651685393258427,
+                  "recall": 0.9508196721311475,
+                  "f1-score": 0.7733333333333333,
+                  "support": 61.0
+                },
+                "Software": {
+                  "precision": 0.9615384615384616,
+                  "recall": 0.78125,
+                  "f1-score": 0.8620689655172413,
+                  "support": 64.0
+                },
+                "Hardware": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 41.0
+                },
+                "Security": {
+                  "precision": 0.9259259259259259,
+                  "recall": 0.9615384615384616,
+                  "f1-score": 0.9433962264150944,
+                  "support": 52.0
+                },
+                "Network": {
+                  "precision": 0.9090909090909091,
+                  "recall": 0.9090909090909091,
+                  "f1-score": 0.9090909090909091,
+                  "support": 33.0
+                },
+                "Cloud & Infrastructure": {
+                  "precision": 0.8125,
+                  "recall": 0.8666666666666667,
+                  "f1-score": 0.8387096774193549,
+                  "support": 30.0
+                },
+                "Email & Collaboration": {
+                  "precision": 0.96,
+                  "recall": 0.8571428571428571,
+                  "f1-score": 0.9056603773584906,
+                  "support": 28.0
+                },
+                "Service Request / Provisioning": {
+                  "precision": 0.42857142857142855,
+                  "recall": 0.11538461538461539,
+                  "f1-score": 0.18181818181818182,
+                  "support": 26.0
+                },
+                "Telephony": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 17.0
+                },
+                "Database": {
+                  "precision": 0.8181818181818182,
+                  "recall": 1.0,
+                  "f1-score": 0.9,
+                  "support": 9.0
+                },
+                "accuracy": 0.853185595567867,
+                "macro avg": {
+                  "precision": 0.8467493936566971,
+                  "recall": 0.8441893181954658,
+                  "f1-score": 0.8314077670952604,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.8509720559054494,
+                  "recall": 0.853185595567867,
+                  "f1-score": 0.8386410097393707,
+                  "support": 361.0
+                }
+              }
+            },
+            "queue": {
+              "accuracy": 0.6953,
+              "macro_f1": 0.66,
+              "per_class": {
+                "Identity & Access Management": {
+                  "precision": 0.648936170212766,
+                  "recall": 0.9104477611940298,
+                  "f1-score": 0.7577639751552795,
+                  "support": 67.0
+                },
+                "L1 Service Desk": {
+                  "precision": 0.47619047619047616,
+                  "recall": 0.20833333333333334,
+                  "f1-score": 0.2898550724637681,
+                  "support": 48.0
+                },
+                "L2 Desktop Support": {
+                  "precision": 0.6595744680851063,
+                  "recall": 0.7209302325581395,
+                  "f1-score": 0.6888888888888889,
+                  "support": 43.0
+                },
+                "L2 Network": {
+                  "precision": 0.675,
+                  "recall": 0.7941176470588235,
+                  "f1-score": 0.7297297297297297,
+                  "support": 34.0
+                },
+                "L3 Server / Infrastructure": {
+                  "precision": 0.6818181818181818,
+                  "recall": 0.4838709677419355,
+                  "f1-score": 0.5660377358490566,
+                  "support": 31.0
+                },
+                "L3 Database / DBA": {
+                  "precision": 0.9090909090909091,
+                  "recall": 1.0,
+                  "f1-score": 0.9523809523809523,
+                  "support": 10.0
+                },
+                "Applications / Software Engineering": {
+                  "precision": 0.6222222222222222,
+                  "recall": 0.717948717948718,
+                  "f1-score": 0.6666666666666666,
+                  "support": 39.0
+                },
+                "Cloud / DevOps": {
+                  "precision": 0.8695652173913043,
+                  "recall": 0.6896551724137931,
+                  "f1-score": 0.7692307692307693,
+                  "support": 29.0
+                },
+                "Security / SOC": {
+                  "precision": 0.8867924528301887,
+                  "recall": 0.94,
+                  "f1-score": 0.912621359223301,
+                  "support": 50.0
+                },
+                "Vendor / Third-Party Support": {
+                  "precision": 0.4,
+                  "recall": 0.2,
+                  "f1-score": 0.26666666666666666,
+                  "support": 10.0
+                },
+                "accuracy": 0.6952908587257618,
+                "macro avg": {
+                  "precision": 0.6829190097841155,
+                  "recall": 0.6665303832248772,
+                  "f1-score": 0.6599841816255079,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.6806053233486271,
+                  "recall": 0.6952908587257618,
+                  "f1-score": 0.6725558701311688,
+                  "support": 361.0
+                }
+              }
+            },
+            "priority": {
+              "accuracy": 0.6704,
+              "macro_f1": 0.5591,
+              "per_class": {
+                "low": {
+                  "precision": 0.8636363636363636,
+                  "recall": 0.35185185185185186,
+                  "f1-score": 0.5,
+                  "support": 54.0
+                },
+                "medium": {
+                  "precision": 0.7295597484276729,
+                  "recall": 0.651685393258427,
+                  "f1-score": 0.6884272997032641,
+                  "support": 178.0
+                },
+                "high": {
+                  "precision": 0.5942857142857143,
+                  "recall": 0.896551724137931,
+                  "f1-score": 0.7147766323024055,
+                  "support": 116.0
+                },
+                "critical": {
+                  "precision": 0.6,
+                  "recall": 0.23076923076923078,
+                  "f1-score": 0.3333333333333333,
+                  "support": 13.0
+                },
+                "accuracy": 0.6703601108033241,
+                "macro avg": {
+                  "precision": 0.6968704565874377,
+                  "recall": 0.5327145500043602,
+                  "f1-score": 0.5591343163347507,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.701482387018372,
+                  "recall": 0.6703601108033241,
+                  "f1-score": 0.655921002846519,
+                  "support": 361.0
+                }
+              }
+            },
+            "impact": {
+              "accuracy": 0.8809,
+              "macro_f1": 0.8117,
+              "per_class": {
+                "User": {
+                  "precision": 0.8681818181818182,
+                  "recall": 0.9845360824742269,
+                  "f1-score": 0.9227053140096618,
+                  "support": 194.0
+                },
+                "Department": {
+                  "precision": 0.8914728682170543,
+                  "recall": 0.8041958041958042,
+                  "f1-score": 0.8455882352941176,
+                  "support": 143.0
+                },
+                "Organization": {
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "f1-score": 0.6666666666666666,
+                  "support": 24.0
+                },
+                "accuracy": 0.8808864265927978,
+                "macro avg": {
+                  "precision": 0.9198848954662907,
+                  "recall": 0.7629106288900104,
+                  "f1-score": 0.8116534053234821,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.8861714484274557,
+                  "recall": 0.8808864265927978,
+                  "f1-score": 0.8751355915926128,
+                  "support": 361.0
+                }
+              }
+            }
+          },
+          "exact_match": 0.349,
+          "mean_accuracy": 0.8033,
+          "mean_macro_f1": 0.7455
+        },
+        "llm_rag[tfidf-k5-v1]": {
+          "n": 361,
+          "invalid": 0,
+          "fields": {
+            "type": {
+              "accuracy": 0.9169,
+              "macro_f1": 0.8576,
+              "per_class": {
+                "Incident": {
+                  "precision": 0.9061224489795918,
+                  "recall": 0.9694323144104804,
+                  "f1-score": 0.9367088607594937,
+                  "support": 229.0
+                },
+                "Service Request": {
+                  "precision": 0.9565217391304348,
+                  "recall": 0.9166666666666666,
+                  "f1-score": 0.9361702127659575,
+                  "support": 96.0
+                },
+                "Problem": {
+                  "precision": 0.875,
+                  "recall": 0.5833333333333334,
+                  "f1-score": 0.7,
+                  "support": 36.0
+                },
+                "accuracy": 0.9168975069252078,
+                "macro avg": {
+                  "precision": 0.9125480627033422,
+                  "recall": 0.8231441048034935,
+                  "f1-score": 0.857626357841817,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.9164214065729868,
+                  "recall": 0.9168975069252078,
+                  "f1-score": 0.9129603034333958,
+                  "support": 361.0
+                }
+              }
+            },
+            "category": {
+              "accuracy": 0.856,
+              "macro_f1": 0.8439,
+              "per_class": {
+                "Access Management": {
+                  "precision": 0.6276595744680851,
+                  "recall": 0.9672131147540983,
+                  "f1-score": 0.7612903225806451,
+                  "support": 61.0
+                },
+                "Software": {
+                  "precision": 0.9433962264150944,
+                  "recall": 0.78125,
+                  "f1-score": 0.8547008547008547,
+                  "support": 64.0
+                },
+                "Hardware": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 41.0
+                },
+                "Security": {
+                  "precision": 0.9433962264150944,
+                  "recall": 0.9615384615384616,
+                  "f1-score": 0.9523809523809523,
+                  "support": 52.0
+                },
+                "Network": {
+                  "precision": 0.967741935483871,
+                  "recall": 0.9090909090909091,
+                  "f1-score": 0.9375,
+                  "support": 33.0
+                },
+                "Cloud & Infrastructure": {
+                  "precision": 0.8064516129032258,
+                  "recall": 0.8333333333333334,
+                  "f1-score": 0.819672131147541,
+                  "support": 30.0
+                },
+                "Email & Collaboration": {
+                  "precision": 0.9615384615384616,
+                  "recall": 0.8928571428571429,
+                  "f1-score": 0.9259259259259259,
+                  "support": 28.0
+                },
+                "Service Request / Provisioning": {
+                  "precision": 0.5,
+                  "recall": 0.11538461538461539,
+                  "f1-score": 0.1875,
+                  "support": 26.0
+                },
+                "Telephony": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 17.0
+                },
+                "Database": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 9.0
+                },
+                "accuracy": 0.8559556786703602,
+                "macro avg": {
+                  "precision": 0.8750184037223832,
+                  "recall": 0.846066757695856,
+                  "f1-score": 0.8438970186735919,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.8608678822377993,
+                  "recall": 0.8559556786703602,
+                  "f1-score": 0.8420830021120103,
+                  "support": 361.0
+                }
+              }
+            },
+            "queue": {
+              "accuracy": 0.7091,
+              "macro_f1": 0.6785,
+              "per_class": {
+                "Identity & Access Management": {
+                  "precision": 0.6526315789473685,
+                  "recall": 0.9253731343283582,
+                  "f1-score": 0.7654320987654321,
+                  "support": 67.0
+                },
+                "L1 Service Desk": {
+                  "precision": 0.47058823529411764,
+                  "recall": 0.16666666666666666,
+                  "f1-score": 0.24615384615384617,
+                  "support": 48.0
+                },
+                "L2 Desktop Support": {
+                  "precision": 0.6808510638297872,
+                  "recall": 0.7441860465116279,
+                  "f1-score": 0.7111111111111111,
+                  "support": 43.0
+                },
+                "L2 Network": {
+                  "precision": 0.75,
+                  "recall": 0.8823529411764706,
+                  "f1-score": 0.8108108108108109,
+                  "support": 34.0
+                },
+                "L3 Server / Infrastructure": {
+                  "precision": 0.8095238095238095,
+                  "recall": 0.5483870967741935,
+                  "f1-score": 0.6538461538461539,
+                  "support": 31.0
+                },
+                "L3 Database / DBA": {
+                  "precision": 1.0,
+                  "recall": 0.9,
+                  "f1-score": 0.9473684210526315,
+                  "support": 10.0
+                },
+                "Applications / Software Engineering": {
+                  "precision": 0.5869565217391305,
+                  "recall": 0.6923076923076923,
+                  "f1-score": 0.6352941176470588,
+                  "support": 39.0
+                },
+                "Cloud / DevOps": {
+                  "precision": 0.84,
+                  "recall": 0.7241379310344828,
+                  "f1-score": 0.7777777777777778,
+                  "support": 29.0
+                },
+                "Security / SOC": {
+                  "precision": 0.9038461538461539,
+                  "recall": 0.94,
+                  "f1-score": 0.9215686274509803,
+                  "support": 50.0
+                },
+                "Vendor / Third-Party Support": {
+                  "precision": 0.3333333333333333,
+                  "recall": 0.3,
+                  "f1-score": 0.3157894736842105,
+                  "support": 10.0
+                },
+                "accuracy": 0.7091412742382271,
+                "macro avg": {
+                  "precision": 0.70277306965137,
+                  "recall": 0.6823411508799491,
+                  "f1-score": 0.6785152438300013,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.6979593637035384,
+                  "recall": 0.7091412742382271,
+                  "f1-score": 0.6857505479527783,
+                  "support": 361.0
+                }
+              }
+            },
+            "priority": {
+              "accuracy": 0.662,
+              "macro_f1": 0.5029,
+              "per_class": {
+                "low": {
+                  "precision": 0.8666666666666667,
+                  "recall": 0.24074074074074073,
+                  "f1-score": 0.37681159420289856,
+                  "support": 54.0
+                },
+                "medium": {
+                  "precision": 0.7159763313609467,
+                  "recall": 0.6797752808988764,
+                  "f1-score": 0.6974063400576369,
+                  "support": 178.0
+                },
+                "high": {
+                  "precision": 0.5988372093023255,
+                  "recall": 0.8879310344827587,
+                  "f1-score": 0.7152777777777778,
+                  "support": 116.0
+                },
+                "critical": {
+                  "precision": 0.4,
+                  "recall": 0.15384615384615385,
+                  "f1-score": 0.2222222222222222,
+                  "support": 13.0
+                },
+                "accuracy": 0.6620498614958449,
+                "macro avg": {
+                  "precision": 0.6453700518324846,
+                  "recall": 0.4905733024921324,
+                  "f1-score": 0.5029294835651339,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.6894983469842613,
+                  "recall": 0.6620498614958449,
+                  "f1-score": 0.6380810684995208,
+                  "support": 361.0
+                }
+              }
+            },
+            "impact": {
+              "accuracy": 0.892,
+              "macro_f1": 0.8515,
+              "per_class": {
+                "User": {
+                  "precision": 0.8681818181818182,
+                  "recall": 0.9845360824742269,
+                  "f1-score": 0.9227053140096618,
+                  "support": 194.0
+                },
+                "Department": {
+                  "precision": 0.9206349206349206,
+                  "recall": 0.8111888111888111,
+                  "f1-score": 0.862453531598513,
+                  "support": 143.0
+                },
+                "Organization": {
+                  "precision": 1.0,
+                  "recall": 0.625,
+                  "f1-score": 0.7692307692307693,
+                  "support": 24.0
+                },
+                "accuracy": 0.8919667590027701,
+                "macro avg": {
+                  "precision": 0.9296055796055795,
+                  "recall": 0.8069082978876794,
+                  "f1-score": 0.8514632049463148,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.8977231755625108,
+                  "recall": 0.8919667590027701,
+                  "f1-score": 0.8886349706315795,
+                  "support": 361.0
+                }
+              }
+            }
+          },
+          "exact_match": 0.3546,
+          "mean_accuracy": 0.8072,
+          "mean_macro_f1": 0.7469
+        },
+        "llm_rag[tfidf-k5-v2]": {
+          "n": 361,
+          "invalid": 0,
+          "fields": {
+            "type": {
+              "accuracy": 0.9114,
+              "macro_f1": 0.8491,
+              "per_class": {
+                "Incident": {
+                  "precision": 0.8955823293172691,
+                  "recall": 0.9737991266375546,
+                  "f1-score": 0.9330543933054394,
+                  "support": 229.0
+                },
+                "Service Request": {
+                  "precision": 0.9555555555555556,
+                  "recall": 0.8958333333333334,
+                  "f1-score": 0.9247311827956989,
+                  "support": 96.0
+                },
+                "Problem": {
+                  "precision": 0.9090909090909091,
+                  "recall": 0.5555555555555556,
+                  "f1-score": 0.6896551724137931,
+                  "support": 36.0
+                },
+                "accuracy": 0.9113573407202216,
+                "macro avg": {
+                  "precision": 0.920076264654578,
+                  "recall": 0.8083960051754812,
+                  "f1-score": 0.8491469161716437,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.9128780040838247,
+                  "recall": 0.9113573407202216,
+                  "f1-score": 0.9065685202831837,
+                  "support": 361.0
+                }
+              }
+            },
+            "category": {
+              "accuracy": 0.8532,
+              "macro_f1": 0.8364,
+              "per_class": {
+                "Access Management": {
+                  "precision": 0.6236559139784946,
+                  "recall": 0.9508196721311475,
+                  "f1-score": 0.7532467532467533,
+                  "support": 61.0
+                },
+                "Software": {
+                  "precision": 0.9454545454545454,
+                  "recall": 0.8125,
+                  "f1-score": 0.8739495798319328,
+                  "support": 64.0
+                },
+                "Hardware": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 41.0
+                },
+                "Security": {
+                  "precision": 0.9423076923076923,
+                  "recall": 0.9423076923076923,
+                  "f1-score": 0.9423076923076923,
+                  "support": 52.0
+                },
+                "Network": {
+                  "precision": 0.9393939393939394,
+                  "recall": 0.9393939393939394,
+                  "f1-score": 0.9393939393939394,
+                  "support": 33.0
+                },
+                "Cloud & Infrastructure": {
+                  "precision": 0.8,
+                  "recall": 0.8,
+                  "f1-score": 0.8,
+                  "support": 30.0
+                },
+                "Email & Collaboration": {
+                  "precision": 0.9615384615384616,
+                  "recall": 0.8928571428571429,
+                  "f1-score": 0.9259259259259259,
+                  "support": 28.0
+                },
+                "Service Request / Provisioning": {
+                  "precision": 0.4,
+                  "recall": 0.07692307692307693,
+                  "f1-score": 0.12903225806451613,
+                  "support": 26.0
+                },
+                "Telephony": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 17.0
+                },
+                "Database": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 9.0
+                },
+                "accuracy": 0.853185595567867,
+                "macro avg": {
+                  "precision": 0.8612350552673134,
+                  "recall": 0.8414801523612999,
+                  "f1-score": 0.8363856148770761,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.8500697467724544,
+                  "recall": 0.853185595567867,
+                  "f1-score": 0.8370127138307452,
+                  "support": 361.0
+                }
+              }
+            },
+            "queue": {
+              "accuracy": 0.6925,
+              "macro_f1": 0.6709,
+              "per_class": {
+                "Identity & Access Management": {
+                  "precision": 0.6559139784946236,
+                  "recall": 0.9104477611940298,
+                  "f1-score": 0.7625,
+                  "support": 67.0
+                },
+                "L1 Service Desk": {
+                  "precision": 0.47368421052631576,
+                  "recall": 0.1875,
+                  "f1-score": 0.26865671641791045,
+                  "support": 48.0
+                },
+                "L2 Desktop Support": {
+                  "precision": 0.6304347826086957,
+                  "recall": 0.6744186046511628,
+                  "f1-score": 0.651685393258427,
+                  "support": 43.0
+                },
+                "L2 Network": {
+                  "precision": 0.7,
+                  "recall": 0.8235294117647058,
+                  "f1-score": 0.7567567567567568,
+                  "support": 34.0
+                },
+                "L3 Server / Infrastructure": {
+                  "precision": 0.75,
+                  "recall": 0.5806451612903226,
+                  "f1-score": 0.6545454545454545,
+                  "support": 31.0
+                },
+                "L3 Database / DBA": {
+                  "precision": 1.0,
+                  "recall": 0.9,
+                  "f1-score": 0.9473684210526315,
+                  "support": 10.0
+                },
+                "Applications / Software Engineering": {
+                  "precision": 0.5098039215686274,
+                  "recall": 0.6666666666666666,
+                  "f1-score": 0.5777777777777777,
+                  "support": 39.0
+                },
+                "Cloud / DevOps": {
+                  "precision": 0.9090909090909091,
+                  "recall": 0.6896551724137931,
+                  "f1-score": 0.7843137254901961,
+                  "support": 29.0
+                },
+                "Security / SOC": {
+                  "precision": 0.9215686274509803,
+                  "recall": 0.94,
+                  "f1-score": 0.9306930693069307,
+                  "support": 50.0
+                },
+                "Vendor / Third-Party Support": {
+                  "precision": 0.5,
+                  "recall": 0.3,
+                  "f1-score": 0.375,
+                  "support": 10.0
+                },
+                "accuracy": 0.6925207756232687,
+                "macro avg": {
+                  "precision": 0.7050496429740152,
+                  "recall": 0.667286277798068,
+                  "f1-score": 0.6709297314606085,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.6874409833627111,
+                  "recall": 0.6925207756232687,
+                  "f1-score": 0.6733044381363789,
+                  "support": 361.0
+                }
+              }
+            },
+            "priority": {
+              "accuracy": 0.6316,
+              "macro_f1": 0.4904,
+              "per_class": {
+                "low": {
+                  "precision": 0.6521739130434783,
+                  "recall": 0.2777777777777778,
+                  "f1-score": 0.38961038961038963,
+                  "support": 54.0
+                },
+                "medium": {
+                  "precision": 0.6948051948051948,
+                  "recall": 0.601123595505618,
+                  "f1-score": 0.6445783132530121,
+                  "support": 178.0
+                },
+                "high": {
+                  "precision": 0.5810055865921788,
+                  "recall": 0.896551724137931,
+                  "f1-score": 0.7050847457627119,
+                  "support": 116.0
+                },
+                "critical": {
+                  "precision": 0.4,
+                  "recall": 0.15384615384615385,
+                  "f1-score": 0.2222222222222222,
+                  "support": 13.0
+                },
+                "accuracy": 0.631578947368421,
+                "macro avg": {
+                  "precision": 0.5819961736102129,
+                  "recall": 0.4823248128168701,
+                  "f1-score": 0.49037391771208394,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.6412447756907624,
+                  "recall": 0.631578947368421,
+                  "f1-score": 0.6106720781034921,
+                  "support": 361.0
+                }
+              }
+            },
+            "impact": {
+              "accuracy": 0.867,
+              "macro_f1": 0.7641,
+              "per_class": {
+                "User": {
+                  "precision": 0.8565022421524664,
+                  "recall": 0.9845360824742269,
+                  "f1-score": 0.9160671462829736,
+                  "support": 194.0
+                },
+                "Department": {
+                  "precision": 0.875968992248062,
+                  "recall": 0.7902097902097902,
+                  "f1-score": 0.8308823529411765,
+                  "support": 143.0
+                },
+                "Organization": {
+                  "precision": 1.0,
+                  "recall": 0.375,
+                  "f1-score": 0.5454545454545454,
+                  "support": 24.0
+                },
+                "accuracy": 0.8670360110803325,
+                "macro avg": {
+                  "precision": 0.9108237448001762,
+                  "recall": 0.7165819575613389,
+                  "f1-score": 0.7641346815595652,
+                  "support": 361.0
+                },
+                "weighted avg": {
+                  "precision": 0.8737534650112226,
+                  "recall": 0.8670360110803325,
+                  "f1-score": 0.8576845206105103,
+                  "support": 361.0
+                }
+              }
+            }
+          },
+          "exact_match": 0.3241,
+          "mean_accuracy": 0.7911,
+          "mean_macro_f1": 0.7222
+        }
+      },
+      "paired": {
+        "llm_rag[embedding-k5-v1] vs llm_no_rag": {
+          "type": {
+            "only_a": 7,
+            "only_b": 9,
+            "p_value": 0.8036
+          },
+          "category": {
+            "only_a": 7,
+            "only_b": 15,
+            "p_value": 0.1338
+          },
+          "queue": {
+            "only_a": 21,
+            "only_b": 21,
+            "p_value": 1.0
+          },
+          "priority": {
+            "only_a": 27,
+            "only_b": 19,
+            "p_value": 0.302
+          },
+          "impact": {
+            "only_a": 5,
+            "only_b": 9,
+            "p_value": 0.424
+          },
+          "exact_match": {
+            "only_a": 26,
+            "only_b": 28,
+            "p_value": 0.8919
+          }
+        },
+        "llm_rag[tfidf-k5-v1] vs llm_no_rag": {
+          "type": {
+            "only_a": 8,
+            "only_b": 10,
+            "p_value": 0.8145
+          },
+          "category": {
+            "only_a": 4,
+            "only_b": 13,
+            "p_value": 0.049
+          },
+          "queue": {
+            "only_a": 18,
+            "only_b": 23,
+            "p_value": 0.5327
+          },
+          "priority": {
+            "only_a": 25,
+            "only_b": 14,
+            "p_value": 0.1081
+          },
+          "impact": {
+            "only_a": 7,
+            "only_b": 15,
+            "p_value": 0.1338
+          },
+          "exact_match": {
+            "only_a": 28,
+            "only_b": 32,
+            "p_value": 0.6989
+          }
+        },
+        "llm_rag[tfidf-k5-v2] vs llm_no_rag": {
+          "type": {
+            "only_a": 7,
+            "only_b": 7,
+            "p_value": 1.0
+          },
+          "category": {
+            "only_a": 5,
+            "only_b": 13,
+            "p_value": 0.0963
+          },
+          "queue": {
+            "only_a": 23,
+            "only_b": 22,
+            "p_value": 1.0
+          },
+          "priority": {
+            "only_a": 34,
+            "only_b": 12,
+            "p_value": 0.0016
+          },
+          "impact": {
+            "only_a": 7,
+            "only_b": 6,
+            "p_value": 1.0
+          },
+          "exact_match": {
+            "only_a": 33,
+            "only_b": 26,
+            "p_value": 0.435
+          }
+        },
+        "llm_rag[embedding-k5-v1] vs llm_rag[tfidf-k5-v1]": {
+          "type": {
+            "only_a": 5,
+            "only_b": 5,
+            "p_value": 1.0
+          },
+          "category": {
+            "only_a": 5,
+            "only_b": 4,
+            "p_value": 1.0
+          },
+          "queue": {
+            "only_a": 19,
+            "only_b": 14,
+            "p_value": 0.4869
+          },
+          "priority": {
+            "only_a": 20,
+            "only_b": 23,
+            "p_value": 0.7608
+          },
+          "impact": {
+            "only_a": 11,
+            "only_b": 7,
+            "p_value": 0.4807
+          },
+          "exact_match": {
+            "only_a": 25,
+            "only_b": 23,
+            "p_value": 0.8854
+          }
+        },
+        "llm_rag[tfidf-k5-v2] vs llm_rag[tfidf-k5-v1]": {
+          "type": {
+            "only_a": 7,
+            "only_b": 5,
+            "p_value": 0.7744
+          },
+          "category": {
+            "only_a": 5,
+            "only_b": 4,
+            "p_value": 1.0
+          },
+          "queue": {
+            "only_a": 12,
+            "only_b": 6,
+            "p_value": 0.2379
+          },
+          "priority": {
+            "only_a": 23,
+            "only_b": 12,
+            "p_value": 0.0895
+          },
+          "impact": {
+            "only_a": 12,
+            "only_b": 3,
+            "p_value": 0.0352
+          },
+          "exact_match": {
+            "only_a": 24,
+            "only_b": 13,
+            "p_value": 0.0989
+          }
+        }
+      },
+      "priority_error_direction": {
+        "llm_no_rag": {
+          "over": 88,
+          "under": 23,
+          "off_by_2plus": 2
+        },
+        "llm_rag[embedding-k5-v1]": {
+          "over": 96,
+          "under": 23,
+          "off_by_2plus": 2
+        },
+        "llm_rag[tfidf-k5-v1]": {
+          "over": 99,
+          "under": 23,
+          "off_by_2plus": 3
+        },
+        "llm_rag[tfidf-k5-v2]": {
+          "over": 105,
+          "under": 28,
+          "off_by_2plus": 1
+        }
+      }
+    }
+  }
+}

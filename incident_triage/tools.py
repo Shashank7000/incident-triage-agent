@@ -3,14 +3,15 @@ from __future__ import annotations
 
 from functools import lru_cache
 
-from .knowledge_base import Retriever, TfidfKnowledgeBase
+from .knowledge_base import Retriever, build_retriever
 
 MAX_TOP_K = 10
 
 
 @lru_cache(maxsize=1)
 def get_knowledge_base() -> Retriever:
-    return TfidfKnowledgeBase.from_csv()
+    """Retriever chosen by the RETRIEVER env var: 'tfidf' (default) or 'embedding'."""
+    return build_retriever()
 
 
 def search_similar_incidents(ticket_text: str, top_k: int = 5) -> dict:

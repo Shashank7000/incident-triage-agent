@@ -6,12 +6,15 @@ Methods compared on the same tickets:
   llm_no_rag   triage_agent sees only the ticket
   llm_rag      triage_agent sees the ticket plus top-k similar training tickets
 
-Predictions are cached per (model, mode) in results/predictions/*.jsonl, so an
-interrupted or rate-limited run resumes where it stopped.
+Predictions are cached per configuration (model, thinking, retriever, top_k,
+RAG prompt, mode) in results/predictions/*.jsonl, so an interrupted or
+rate-limited run resumes where it stopped and nothing is paid for twice.
+Cross-configuration tables: python -m evaluation.compare
 
 Usage:
     python -m evaluation.evaluate_triage --limit 50 --sleep 4
-    python -m evaluation.evaluate_triage --limit 361 --modes llm_rag --model gemini-3.5-flash
+    python -m evaluation.evaluate_triage --limit 361 --sleep 0 --modes llm_rag \\
+        --retriever embedding --rag-prompt v2
 """
 from __future__ import annotations
 
@@ -30,10 +33,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from evaluation.metrics import (  # noqa: E402
-    FIELDS, build_prompt, compute_metrics, knn_vote, paired_comparison, parse_triage_output,
+    FIELDS, RAG_HEADERS, build_prompt, compute_metrics, knn_vote, paired_comparison,
+    parse_triage_output,
 )
 from incident_triage.agent import MODEL, THINKING_LEVEL, build_triage_agent  # noqa: E402
-from incident_triage.knowledge_base import TfidfKnowledgeBase  # noqa: E402
+from incident_triage.knowledge_base import build_retriever  # noqa: E402
 
 DATA = ROOT / "data" / "processed"
 RESULTS = ROOT / "results"
@@ -153,31 +157,49 @@ async def predict_with_retry(runner, prompt: str, max_retries: int) -> dict:
     raise AssertionError("unreachable")
 
 
-async def run_llm_mode(mode, tickets, kb, model, thinking, top_k, sleep, max_retries) -> dict[str, dict]:
+def rag_tag(retriever: str, top_k: int, rag_prompt: str) -> str:
+    return f"{retriever}-k{top_k}-{rag_prompt}"
+
+
+def prediction_path(model, thinking, mode, retriever, top_k, rag_prompt) -> Path:
+    """One cache file per configuration; retrieval settings only matter for llm_rag."""
+    parts = [slug(model), f"think-{thinking}"]
+    if mode == "llm_rag":
+        parts.append(rag_tag(retriever, top_k, rag_prompt))
+    return RESULTS / "predictions" / ("__".join(parts + [mode]) + ".jsonl")
+
+
+async def run_llm_mode(mode, tickets, kb, args) -> dict[str, dict]:
     from google.adk.runners import InMemoryRunner
 
-    path = RESULTS / "predictions" / f"{slug(model)}__think-{thinking}__k{top_k}__{mode}.jsonl"
+    model, thinking, top_k = args.model, args.thinking, args.top_k
+    path = prediction_path(model, thinking, mode, args.retriever, top_k, args.rag_prompt)
     path.parent.mkdir(parents=True, exist_ok=True)
     cache = load_cache(path)
     todo = tickets[~tickets["custom_id"].isin(cache)]
-    print(f"[{mode}] {len(tickets) - len(todo)} cached, {len(todo)} to run", flush=True)
+    print(f"[{mode}] {len(tickets) - len(todo)} cached, {len(todo)} to run -> {path.name}", flush=True)
+    if todo.empty:
+        return cache
     runner = InMemoryRunner(agent=build_triage_agent(model, thinking), app_name=APP)
     with path.open("a", encoding="utf-8") as fh:
         for i, row in enumerate(todo.itertuples(index=False), 1):
             examples = kb.search(row.body, k=top_k) if mode == "llm_rag" else None
+            prompt = build_prompt(row.body, examples, variant=args.rag_prompt)
             try:
-                rec = await predict_with_retry(runner, build_prompt(row.body, examples), max_retries)
+                rec = await predict_with_retry(runner, prompt, args.max_retries)
             except QuotaExhausted as exc:
                 print(f"[{mode}] quota exhausted, stopping (resume later): {exc}", flush=True)
                 break
             rec = {"custom_id": row.custom_id, "mode": mode, "model": model, "thinking": thinking, **rec}
+            if mode == "llm_rag":
+                rec["retrieval"] = rag_tag(args.retriever, top_k, args.rag_prompt)
             fh.write(json.dumps(rec) + "\n")
             fh.flush()
             cache[row.custom_id] = rec
             status = "ok" if rec.get("pred") else f"FAIL {rec.get('error', 'unparseable')}"
             print(f"  [{mode}] {i}/{len(todo)} {row.custom_id} {status}", flush=True)
-            if sleep and i < len(todo):
-                await asyncio.sleep(sleep)
+            if args.sleep and i < len(todo):
+                await asyncio.sleep(args.sleep)
     return cache
 
 
@@ -199,7 +221,8 @@ def write_markdown(report: dict, path: Path) -> None:
         "",
         f"- Thinking level: {report['thinking']}",
         f"- Held-out tickets evaluated: **{report['n']}** (test split, seed {report['seed']})",
-        f"- Retrieval: TF-IDF, top_k={report['top_k']} over {report['kb_size']} training tickets",
+        f"- Retrieval: {report['retriever']}, top_k={report['top_k']} over {report['kb_size']} "
+        f"training tickets; RAG prompt {report['rag_prompt']}",
         f"- Generated: {report['generated_at']}",
         "",
         "## Accuracy / macro-F1 per field",
@@ -251,6 +274,8 @@ def main() -> None:
     p.add_argument("--thinking", default=THINKING_LEVEL,
                    help="minimal | low | medium | high | default")
     p.add_argument("--top-k", type=int, default=5)
+    p.add_argument("--retriever", default="tfidf", choices=["tfidf", "embedding"])
+    p.add_argument("--rag-prompt", default="v1", choices=sorted(RAG_HEADERS))
     p.add_argument("--sleep", type=float, default=4.0, help="seconds between LLM calls")
     p.add_argument("--max-retries", type=int, default=6)
     p.add_argument("--seed", type=int, default=42)
@@ -260,16 +285,14 @@ def main() -> None:
     test = pd.read_csv(DATA / "test.csv", dtype={"custom_id": str})
     # Fixed shuffled order: a larger --limit extends a smaller run (cache reuse).
     tickets = test.sample(frac=1.0, random_state=args.seed).head(args.limit).reset_index(drop=True)
-    kb = TfidfKnowledgeBase(train)
+    kb = build_retriever(args.retriever, train)
+    if hasattr(kb, "prime_queries"):
+        kb.prime_queries(tickets["body"].tolist())  # batch-embed all queries once
     args.thinking = args.thinking.lower()
-    print(f"Model {args.model} (thinking={args.thinking}); {len(tickets)} tickets; modes {args.modes}", flush=True)
+    print(f"Model {args.model} (thinking={args.thinking}); {len(tickets)} tickets; modes {args.modes}; "
+          f"retrieval {rag_tag(args.retriever, args.top_k, args.rag_prompt)}", flush=True)
 
-    caches = {
-        mode: asyncio.run(
-            run_llm_mode(mode, tickets, kb, args.model, args.thinking, args.top_k, args.sleep, args.max_retries)
-        )
-        for mode in args.modes
-    }
+    caches = {mode: asyncio.run(run_llm_mode(mode, tickets, kb, args)) for mode in args.modes}
     # Score only tickets every requested LLM mode finished, so methods are comparable.
     done = tickets[tickets["custom_id"].apply(lambda c: all(c in caches[m] for m in args.modes))]
     if done.empty:
@@ -280,7 +303,7 @@ def main() -> None:
     methods: dict[str, dict] = {}
     majority = {f: train[f].mode()[0] for f in FIELDS}
     methods["majority"] = compute_metrics(y_true, [majority] * len(done))
-    methods["knn"] = compute_metrics(y_true, [knn_vote(kb.search(b, k=args.top_k)) for b in done["body"]])
+    methods[f"knn_{args.retriever}"] = compute_metrics(y_true, [knn_vote(kb.search(b, k=args.top_k)) for b in done["body"]])
     preds = {}
     for mode in args.modes:
         recs = [caches[mode][c] for c in done["custom_id"]]
@@ -298,13 +321,16 @@ def main() -> None:
         "requested": len(tickets),
         "seed": args.seed,
         "top_k": args.top_k,
+        "retriever": args.retriever,
+        "rag_prompt": args.rag_prompt,
         "kb_size": len(kb),
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "methods": methods,
         "paired_rag_vs_no_rag": paired,
     }
     RESULTS.mkdir(exist_ok=True)
-    stem = f"eval_{slug(args.model)}_think-{args.thinking}_n{len(done)}"
+    stem = (f"eval_{slug(args.model)}_think-{args.thinking}_"
+            f"{rag_tag(args.retriever, args.top_k, args.rag_prompt)}_n{len(done)}")
     (RESULTS / f"{stem}.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     write_markdown(report, RESULTS / f"{stem}.md")
     print((RESULTS / f"{stem}.md").read_text(encoding="utf-8"))
